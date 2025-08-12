@@ -21,9 +21,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-(function (factory) {
-  typeof define === "function" && define.amd ? define(factory) : factory();
-})(function () {
+(function () {
   "use strict";
 
   var BootstrapRenderer = /*#__PURE__*/function () {
@@ -103,9 +101,18 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       key: "initElements",
       value: function initElements(container) {
         this.container = container;
+        var downButtons = this.$(".bootstrap-touchspin-down", container);
+        var upButtons = this.$(".bootstrap-touchspin-up", container);
+        if (downButtons.length === 0 || upButtons.length === 0) {
+          var verticalContainer = this.$(".bootstrap-touchspin-vertical-button-wrapper", container.parent());
+          if (verticalContainer.length > 0) {
+            downButtons = this.$(".bootstrap-touchspin-down", verticalContainer);
+            upButtons = this.$(".bootstrap-touchspin-up", verticalContainer);
+          }
+        }
         this.elements = {
-          down: this.$(".bootstrap-touchspin-down", container),
-          up: this.$(".bootstrap-touchspin-up", container),
+          down: downButtons,
+          up: upButtons,
           input: this.$("input", container),
           prefix: this.$(".bootstrap-touchspin-prefix", container).addClass(this.settings.prefix_extraclass),
           postfix: this.$(".bootstrap-touchspin-postfix", container).addClass(this.settings.postfix_extraclass)
@@ -208,7 +215,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }, {
       key: "buildVerticalButtons",
       value: function buildVerticalButtons() {
-        return "\n        <span class=\"input-group-addon bootstrap-touchspin-vertical-button-wrapper\">\n          <span class=\"input-group-btn-vertical\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n            <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n          </span>\n        </span>\n      ");
+        return "\n      <span class=\"input-group-addon bootstrap-touchspin-vertical-button-wrapper\">\n        <span class=\"input-group-btn-vertical\">\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n          <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n        </span>\n      </span>\n    ");
       }
     }, {
       key: "buildAdvancedInputGroup",
@@ -217,23 +224,23 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var prev = this.originalinput.prev();
         var next = this.originalinput.next();
         var classes = this.getClasses();
-        var prefixhtml = "\n        <span class=\"input-group-addon bootstrap-touchspin-prefix bootstrap-touchspin-injected\">\n          ".concat(this.settings.prefix, "\n        </span>\n      ");
-        var postfixhtml = "\n        <span class=\"input-group-addon bootstrap-touchspin-postfix bootstrap-touchspin-injected\">\n          ".concat(this.settings.postfix, "\n        </span>\n      ");
+        var prefixhtml = "\n      <span class=\"input-group-addon bootstrap-touchspin-prefix bootstrap-touchspin-injected\">\n        ".concat(this.settings.prefix, "\n      </span>\n    ");
+        var postfixhtml = "\n      <span class=\"input-group-addon bootstrap-touchspin-postfix bootstrap-touchspin-injected\">\n        ".concat(this.settings.postfix, "\n      </span>\n    ");
         if (this.settings.verticalbuttons) {
           this.$(this.buildVerticalButtons()).insertAfter(this.originalinput);
         } else {
           if (prev.hasClass(classes.inputGroupBtn)) {
-            var downhtml = "\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n          ");
+            var downhtml = "\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n        ");
             prev.append(downhtml);
           } else {
-            var _downhtml = "\n            <span class=\"input-group-btn bootstrap-touchspin-injected\">\n              <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n            </span>\n          ");
+            var _downhtml = "\n          <span class=\"input-group-btn bootstrap-touchspin-injected\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n          </span>\n        ");
             this.$(_downhtml).insertBefore(this.originalinput);
           }
           if (next.hasClass(classes.inputGroupBtn)) {
-            var uphtml = "\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n          ");
+            var uphtml = "\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n        ");
             next.prepend(uphtml);
           } else {
-            var _uphtml = "\n            <span class=\"input-group-btn bootstrap-touchspin-injected\">\n              <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n            </span>\n          ");
+            var _uphtml = "\n          <span class=\"input-group-btn bootstrap-touchspin-injected\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n          </span>\n        ");
             this.$(_uphtml).insertAfter(this.originalinput);
           }
         }
@@ -248,9 +255,9 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var inputGroupSize = this.detectInputGroupSize();
         var html;
         if (this.settings.verticalbuttons) {
-          html = "\n          <div class=\"input-group ".concat(inputGroupSize, " bootstrap-touchspin bootstrap-touchspin-injected\">\n            <span class=\"input-group-addon bootstrap-touchspin-prefix\">\n              ").concat(this.settings.prefix, "\n            </span>\n            <span class=\"input-group-addon bootstrap-touchspin-postfix\">\n              ").concat(this.settings.postfix, "\n            </span>\n            ").concat(this.buildVerticalButtons(), "\n          </div>\n        ");
+          html = "\n        <div class=\"input-group ".concat(inputGroupSize, " bootstrap-touchspin bootstrap-touchspin-injected\">\n          <span class=\"input-group-addon bootstrap-touchspin-prefix\">\n            ").concat(this.settings.prefix, "\n          </span>\n          <span class=\"input-group-addon bootstrap-touchspin-postfix\">\n            ").concat(this.settings.postfix, "\n          </span>\n          ").concat(this.buildVerticalButtons(), "\n        </div>\n      ");
         } else {
-          html = "\n          <div class=\"input-group bootstrap-touchspin bootstrap-touchspin-injected\">\n            <span class=\"input-group-btn\">\n              <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n            </span>\n            <span class=\"input-group-addon bootstrap-touchspin-prefix\">\n              ").concat(this.settings.prefix, "\n            </span>\n            <span class=\"input-group-addon bootstrap-touchspin-postfix\">\n              ").concat(this.settings.postfix, "\n            </span>\n            <span class=\"input-group-btn\">\n              <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n            </span>\n          </div>\n        ");
+          html = "\n        <div class=\"input-group bootstrap-touchspin bootstrap-touchspin-injected\">\n          <span class=\"input-group-btn\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n          </span>\n          <span class=\"input-group-addon bootstrap-touchspin-prefix\">\n            ").concat(this.settings.prefix, "\n          </span>\n          <span class=\"input-group-addon bootstrap-touchspin-postfix\">\n            ").concat(this.settings.postfix, "\n          </span>\n          <span class=\"input-group-btn\">\n            <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n          </span>\n        </div>\n      ");
         }
         this.container = this.$(html).insertBefore(this.originalinput);
         this.$(".bootstrap-touchspin-prefix", this.container).after(this.originalinput);
@@ -324,7 +331,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }, {
       key: "buildVerticalButtons",
       value: function buildVerticalButtons() {
-        return "\n        <span class=\"input-group-addon bootstrap-touchspin-vertical-button-wrapper\">\n          <span class=\"input-group-btn-vertical\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n            <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n          </span>\n        </span>\n      ");
+        return "\n      <span class=\"input-group-addon bootstrap-touchspin-vertical-button-wrapper\">\n        <span class=\"input-group-btn-vertical\">\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n          <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n        </span>\n      </span>\n    ");
       }
     }, {
       key: "buildAdvancedInputGroup",
@@ -333,23 +340,23 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var prev = this.originalinput.prev();
         var next = this.originalinput.next();
         var classes = this.getClasses();
-        var prefixhtml = "\n        <div class=\"input-group-prepend bootstrap-touchspin-prefix bootstrap-touchspin-injected\">\n          <span class=\"input-group-text\">".concat(this.settings.prefix, "</span>\n        </div>\n      ");
-        var postfixhtml = "\n        <div class=\"input-group-append bootstrap-touchspin-postfix bootstrap-touchspin-injected\">\n          <span class=\"input-group-text\">".concat(this.settings.postfix, "</span>\n        </div>\n      ");
+        var prefixhtml = "\n      <div class=\"input-group-prepend bootstrap-touchspin-prefix bootstrap-touchspin-injected\">\n        <span class=\"input-group-text\">".concat(this.settings.prefix, "</span>\n      </div>\n    ");
+        var postfixhtml = "\n      <div class=\"input-group-append bootstrap-touchspin-postfix bootstrap-touchspin-injected\">\n        <span class=\"input-group-text\">".concat(this.settings.postfix, "</span>\n      </div>\n    ");
         if (this.settings.verticalbuttons) {
           this.$(this.buildVerticalButtons()).insertAfter(this.originalinput);
         } else {
           if (prev.hasClass(classes.inputGroupBtn) || prev.hasClass(classes.inputGroupPrepend)) {
-            var downhtml = "\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n          ");
+            var downhtml = "\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n        ");
             prev.append(downhtml);
           } else {
-            var _downhtml2 = "\n            <div class=\"input-group-prepend bootstrap-touchspin-injected\">\n              <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n            </div>\n          ");
+            var _downhtml2 = "\n          <div class=\"input-group-prepend bootstrap-touchspin-injected\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n          </div>\n        ");
             this.$(_downhtml2).insertBefore(this.originalinput);
           }
           if (next.hasClass(classes.inputGroupBtn) || next.hasClass(classes.inputGroupAppend)) {
-            var uphtml = "\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n          ");
+            var uphtml = "\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n        ");
             next.prepend(uphtml);
           } else {
-            var _uphtml2 = "\n            <div class=\"input-group-append bootstrap-touchspin-injected\">\n              <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n            </div>\n          ");
+            var _uphtml2 = "\n          <div class=\"input-group-append bootstrap-touchspin-injected\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n          </div>\n        ");
             this.$(_uphtml2).insertAfter(this.originalinput);
           }
         }
@@ -364,9 +371,9 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var inputGroupSize = this.detectInputGroupSize();
         var html;
         if (this.settings.verticalbuttons) {
-          html = "\n          <div class=\"input-group ".concat(inputGroupSize, " bootstrap-touchspin bootstrap-touchspin-injected\">\n            <div class=\"input-group-prepend bootstrap-touchspin-prefix\">\n              <span class=\"input-group-text\">").concat(this.settings.prefix, "</span>\n            </div>\n            <div class=\"input-group-append bootstrap-touchspin-postfix\">\n              <span class=\"input-group-text\">").concat(this.settings.postfix, "</span>\n            </div>\n            ").concat(this.buildVerticalButtons(), "\n          </div>\n        ");
+          html = "\n        <div class=\"input-group ".concat(inputGroupSize, " bootstrap-touchspin bootstrap-touchspin-injected\">\n          <div class=\"input-group-prepend bootstrap-touchspin-prefix\">\n            <span class=\"input-group-text\">").concat(this.settings.prefix, "</span>\n          </div>\n          <div class=\"input-group-append bootstrap-touchspin-postfix\">\n            <span class=\"input-group-text\">").concat(this.settings.postfix, "</span>\n          </div>\n          ").concat(this.buildVerticalButtons(), "\n        </div>\n      ");
         } else {
-          html = "\n          <div class=\"input-group bootstrap-touchspin bootstrap-touchspin-injected\">\n            <div class=\"input-group-prepend\">\n              <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n            </div>\n            <div class=\"input-group-prepend bootstrap-touchspin-prefix\">\n              <span class=\"input-group-text\">").concat(this.settings.prefix, "</span>\n            </div>\n            <div class=\"input-group-append bootstrap-touchspin-postfix\">\n              <span class=\"input-group-text\">").concat(this.settings.postfix, "</span>\n            </div>\n            <div class=\"input-group-append\">\n              <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n            </div>\n          </div>\n        ");
+          html = "\n        <div class=\"input-group bootstrap-touchspin bootstrap-touchspin-injected\">\n          <div class=\"input-group-prepend\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n          </div>\n          <div class=\"input-group-prepend bootstrap-touchspin-prefix\">\n            <span class=\"input-group-text\">").concat(this.settings.prefix, "</span>\n          </div>\n          <div class=\"input-group-append bootstrap-touchspin-postfix\">\n            <span class=\"input-group-text\">").concat(this.settings.postfix, "</span>\n          </div>\n          <div class=\"input-group-append\">\n            <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n          </div>\n        </div>\n      ");
         }
         this.container = this.$(html).insertBefore(this.originalinput);
         this.$(".bootstrap-touchspin-prefix", this.container).after(this.originalinput);
@@ -422,15 +429,15 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
           // Input group size classes
           inputGroupSmall: "input-group-sm",
           inputGroupLarge: "input-group-lg",
-          // Button wrapper classes - same as BS4
-          inputGroupBtn: "input-group-btn",
-          // Removed in BS5, but kept for backward compatibility
-          inputGroupPrepend: "input-group-prepend",
+          // Button wrapper classes - BS5 doesn't use these
+          inputGroupBtn: "",
           // Removed in BS5
-          inputGroupAppend: "input-group-append",
+          inputGroupPrepend: "",
+          // Removed in BS5
+          inputGroupAppend: "",
           // Removed in BS5
           // BS5 simplified structure - no prepend/append wrappers needed
-          inputGroupAddon: "input-group-addon",
+          inputGroupAddon: "",
           // Not used in BS5
           inputGroupText: "input-group-text"
           // Still used in BS5
@@ -442,14 +449,14 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         parentelement.addClass("bootstrap-touchspin");
         var prev = this.originalinput.prev();
         var next = this.originalinput.next();
-        var prefixhtml = "\n        <span class=\"input-group-text bootstrap-touchspin-prefix bootstrap-touchspin-injected\">".concat(this.settings.prefix, "</span>\n      ");
-        var postfixhtml = "\n        <span class=\"input-group-text bootstrap-touchspin-postfix bootstrap-touchspin-injected\">".concat(this.settings.postfix, "</span>\n      ");
+        var prefixhtml = "\n      <span class=\"input-group-text bootstrap-touchspin-prefix bootstrap-touchspin-injected\">".concat(this.settings.prefix, "</span>\n    ");
+        var postfixhtml = "\n      <span class=\"input-group-text bootstrap-touchspin-postfix bootstrap-touchspin-injected\">".concat(this.settings.postfix, "</span>\n    ");
         if (this.settings.verticalbuttons) {
-          var verticalHtml = "\n          <span class=\"bootstrap-touchspin-vertical-button-wrapper\">\n            <span class=\"input-group-btn-vertical\">\n              <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n              <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n            </span>\n          </span>\n        ");
+          var verticalHtml = "\n        <span class=\"bootstrap-touchspin-vertical-button-wrapper\">\n          <span class=\"input-group-btn-vertical\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n            <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n          </span>\n        </span>\n      ");
           this.$(verticalHtml).insertAfter(this.originalinput);
         } else {
-          var downhtml = "\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n        ");
-          var uphtml = "\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n        ");
+          var downhtml = "\n        <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n      ");
+          var uphtml = "\n        <button tabindex=\"-1\" class=\"".concat(this.settings.buttonup_class, " bootstrap-touchspin-up bootstrap-touchspin-injected\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n      ");
           this.$(downhtml).insertBefore(this.originalinput);
           this.$(uphtml).insertAfter(this.originalinput);
         }
@@ -464,14 +471,19 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
         var inputGroupSize = this.detectInputGroupSize();
         var html;
         if (this.settings.verticalbuttons) {
-          html = "\n          <div class=\"input-group ".concat(inputGroupSize, " bootstrap-touchspin bootstrap-touchspin-injected\">\n            <span class=\"input-group-text bootstrap-touchspin-prefix\">").concat(this.settings.prefix, "</span>\n            <span class=\"input-group-text bootstrap-touchspin-postfix\">").concat(this.settings.postfix, "</span>\n            <span class=\"bootstrap-touchspin-vertical-button-wrapper\">\n              <span class=\"input-group-btn-vertical\">\n                <button tabindex=\"-1\" class=\"").concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n                <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n              </span>\n            </span>\n          </div>\n        ");
+          html = "\n        <div class=\"input-group ".concat(inputGroupSize, " bootstrap-touchspin bootstrap-touchspin-injected\">\n          <span class=\"input-group-text bootstrap-touchspin-prefix\">").concat(this.settings.prefix, "</span>\n          <span class=\"input-group-text bootstrap-touchspin-postfix\">").concat(this.settings.postfix, "</span>\n          <span class=\"bootstrap-touchspin-vertical-button-wrapper\">\n            <span class=\"input-group-btn-vertical\">\n              <button tabindex=\"-1\" class=\"").concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n              <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n            </span>\n          </span>\n        </div>\n      ");
         } else {
-          html = "\n          <div class=\"input-group bootstrap-touchspin bootstrap-touchspin-injected\">\n            <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n            <span class=\"input-group-text bootstrap-touchspin-prefix\">").concat(this.settings.prefix, "</span>\n            <span class=\"input-group-text bootstrap-touchspin-postfix\">").concat(this.settings.postfix, "</span>\n            <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n          </div>\n        ");
+          html = "\n        <div class=\"input-group bootstrap-touchspin bootstrap-touchspin-injected\">\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-down\" type=\"button\">").concat(this.settings.buttondown_txt, "</button>\n          <span class=\"input-group-text bootstrap-touchspin-prefix\">").concat(this.settings.prefix, "</span>\n          <span class=\"input-group-text bootstrap-touchspin-postfix\">").concat(this.settings.postfix, "</span>\n          <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-up\" type=\"button\">").concat(this.settings.buttonup_txt, "</button>\n        </div>\n      ");
         }
         this.container = this.$(html).insertBefore(this.originalinput);
         this.$(".bootstrap-touchspin-prefix", this.container).after(this.originalinput);
         this.applySizeClasses();
         return this.container;
+      }
+    }, {
+      key: "buildVerticalButtons",
+      value: function buildVerticalButtons() {
+        return "\n      <span class=\"bootstrap-touchspin-vertical-button-wrapper\">\n        <span class=\"input-group-btn-vertical\">\n          <button tabindex=\"-1\" class=\"".concat(this.settings.buttondown_class, " bootstrap-touchspin-up ").concat(this.settings.verticalupclass, "\" type=\"button\">").concat(this.settings.verticalup, "</button>\n          <button tabindex=\"-1\" class=\"").concat(this.settings.buttonup_class, " bootstrap-touchspin-down ").concat(this.settings.verticaldownclass, "\" type=\"button\">").concat(this.settings.verticaldown, "</button>\n        </span>\n      </span>\n    ");
       }
     }, {
       key: "updatePrefixPostfix",
@@ -498,11 +510,11 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
   } else if (typeof window !== "undefined") {
     window.Bootstrap5Renderer = Bootstrap5Renderer;
   }
-  var RendererFactory = /*#__PURE__*/function () {
-    function RendererFactory() {
-      _classCallCheck(this, RendererFactory);
+  var RendererFactory2 = /*#__PURE__*/function () {
+    function RendererFactory2() {
+      _classCallCheck(this, RendererFactory2);
     }
-    return _createClass(RendererFactory, null, [{
+    return _createClass(RendererFactory2, null, [{
       key: "detectBootstrapVersion",
       value:
       /**
@@ -510,60 +522,83 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
        * @returns {number} Detected Bootstrap version (3, 4, 5) or null if not detected
        */
       function detectBootstrapVersion() {
-        if (window.getComputedStyle && document.documentElement) {
-          var styles2 = window.getComputedStyle(document.documentElement);
-          if (styles2.getPropertyValue("--bs-blue") || styles2.getPropertyValue("--bs-primary")) {
-            return 5;
-          }
-        }
         try {
-          var sheets = document.styleSheets;
-          for (var i = 0; i < sheets.length; i++) {
+          if (window.getComputedStyle && document.documentElement) {
+            var styles2 = window.getComputedStyle(document.documentElement);
+            if (styles2.getPropertyValue("--bs-blue") || styles2.getPropertyValue("--bs-primary") || styles2.getPropertyValue("--bs-body-font-family")) {
+              return 5;
+            }
+          }
+          try {
+            var sheets = document.styleSheets;
+            for (var i = 0; i < sheets.length; i++) {
+              try {
+                var sheet = sheets[i];
+                if (sheet.href && (sheet.href.includes("bootstrap") || sheet.href.includes("bs"))) {
+                  if (sheet.href.includes("bootstrap/5") || sheet.href.includes("bootstrap@5") || sheet.href.includes("5.") || sheet.href.includes("/5/")) {
+                    return 5;
+                  }
+                  if (sheet.href.includes("bootstrap/4") || sheet.href.includes("bootstrap@4") || sheet.href.includes("4.") || sheet.href.includes("/4/")) {
+                    return 4;
+                  }
+                  if (sheet.href.includes("bootstrap/3") || sheet.href.includes("bootstrap@3") || sheet.href.includes("3.") || sheet.href.includes("/3/")) {
+                    return 3;
+                  }
+                }
+              } catch (e) {
+                continue;
+              }
+            }
+          } catch (e) {}
+          if (typeof window.bootstrap !== "undefined") {
+            if (window.bootstrap.Tooltip || window.bootstrap.Modal) {
+              return 5;
+            }
+          }
+          if (typeof $ !== "undefined" && $.fn && $.fn.modal) {
             try {
-              var sheet = sheets[i];
-              if (sheet.href && (sheet.href.includes("bootstrap") || sheet.href.includes("bs"))) {
-                if (sheet.href.includes("bootstrap/5") || sheet.href.includes("bootstrap@5")) {
+              if (typeof $.fn.modal.Constructor !== "undefined") {
+                var modalProto = $.fn.modal.Constructor.prototype;
+                if (typeof modalProto._initializeBackDrop === "function") {
                   return 5;
                 }
-                if (sheet.href.includes("bootstrap/4") || sheet.href.includes("bootstrap@4")) {
+                if (typeof modalProto._adjustDialog === "function") {
                   return 4;
                 }
-                if (sheet.href.includes("bootstrap/3") || sheet.href.includes("bootstrap@3")) {
-                  return 3;
-                }
               }
-            } catch (e) {
-              continue;
-            }
+              return 3;
+            } catch (e) {}
           }
-        } catch (e) {}
-        if (typeof window.bootstrap !== "undefined") {
-          return 5;
-        }
-        if (typeof $ !== "undefined" && $.fn && $.fn.modal) {
-          if (typeof $.fn.modal.Constructor !== "undefined") {
-            var modalProto = $.fn.modal.Constructor.prototype;
-            if (typeof modalProto._adjustDialog === "function") {
-              return 4;
-            }
+          var testDiv = document.createElement("div");
+          testDiv.className = "input-group-prepend d-none";
+          testDiv.style.position = "absolute";
+          testDiv.style.visibility = "hidden";
+          document.body.appendChild(testDiv);
+          var styles = window.getComputedStyle(testDiv);
+          var hasFlexDisplay = styles.display === "flex" || styles.display === "none";
+          if (hasFlexDisplay) {
+            testDiv.className = "form-select d-none";
+            var hasFormSelect = window.getComputedStyle(testDiv).display === "none";
+            document.body.removeChild(testDiv);
+            return hasFormSelect ? 5 : 4;
           }
-          return 3;
+          document.body.removeChild(testDiv);
+          var testDiv3 = document.createElement("div");
+          testDiv3.className = "input-group-addon d-none";
+          testDiv3.style.position = "absolute";
+          testDiv3.style.visibility = "hidden";
+          document.body.appendChild(testDiv3);
+          var hasAddonClass = window.getComputedStyle(testDiv3).display === "none";
+          document.body.removeChild(testDiv3);
+          if (hasAddonClass) {
+            return 3;
+          }
+          console.warn("TouchSpin: Could not detect Bootstrap version, defaulting to version 4");
+          return 4;
+        } catch (error) {
+          console.error("TouchSpin: Error detecting Bootstrap version:", error);
+          return 4;
         }
-        var testDiv = document.createElement("div");
-        testDiv.className = "input-group-prepend d-none";
-        document.body.appendChild(testDiv);
-        var styles = window.getComputedStyle(testDiv);
-        var hasFlexDisplay = styles.display === "flex" || styles.display === "none";
-        document.body.removeChild(testDiv);
-        if (hasFlexDisplay) {
-          var testDiv2 = document.createElement("div");
-          testDiv2.className = "form-select d-none";
-          document.body.appendChild(testDiv2);
-          var hasFormSelect = window.getComputedStyle(testDiv2).display === "none";
-          document.body.removeChild(testDiv2);
-          return hasFormSelect ? 5 : 4;
-        }
-        return 4;
       }
       /**
        * Create appropriate renderer based on Bootstrap version
@@ -577,30 +612,54 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       key: "createRenderer",
       value: function createRenderer($2, settings, originalinput) {
         var version = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : "auto";
-        var bootstrapVersion = version;
-        if (version === "auto" || version === null || version === void 0) {
-          bootstrapVersion = this.detectBootstrapVersion();
+        try {
+          var bootstrapVersion = version;
+          if (version === "auto" || version === null || version === void 0) {
+            bootstrapVersion = this.detectBootstrapVersion();
+          }
+          if (typeof bootstrapVersion === "string") {
+            bootstrapVersion = parseInt(bootstrapVersion, 10);
+          }
+          if (isNaN(bootstrapVersion) || ![3, 4, 5].includes(bootstrapVersion)) {
+            console.warn("TouchSpin: Invalid Bootstrap version \"".concat(version, "\", defaulting to version 4"));
+            bootstrapVersion = 4;
+          }
+          var RendererClass;
+          switch (bootstrapVersion) {
+            case 3:
+              RendererClass = typeof Bootstrap3Renderer !== "undefined" ? Bootstrap3Renderer : typeof require !== "undefined" ? require("./Bootstrap3Renderer") : null;
+              break;
+            case 5:
+              RendererClass = typeof Bootstrap5Renderer !== "undefined" ? Bootstrap5Renderer : typeof require !== "undefined" ? require("./Bootstrap5Renderer") : null;
+              break;
+            case 4:
+            default:
+              RendererClass = typeof Bootstrap4Renderer !== "undefined" ? Bootstrap4Renderer : typeof require !== "undefined" ? require("./Bootstrap4Renderer") : null;
+              break;
+          }
+          if (!RendererClass) {
+            if (bootstrapVersion !== 4) {
+              console.warn("TouchSpin: Bootstrap ".concat(bootstrapVersion, " renderer not available, falling back to Bootstrap 4 renderer"));
+              RendererClass = typeof Bootstrap4Renderer !== "undefined" ? Bootstrap4Renderer : typeof require !== "undefined" ? require("./Bootstrap4Renderer") : null;
+            }
+            if (!RendererClass) {
+              throw new Error("TouchSpin: No Bootstrap renderer available. Make sure the renderer files are loaded.");
+            }
+          }
+          return new RendererClass($2, settings, originalinput);
+        } catch (error) {
+          console.error("TouchSpin: Error creating renderer:", error);
+          try {
+            var FallbackRenderer = typeof Bootstrap4Renderer !== "undefined" ? Bootstrap4Renderer : typeof require !== "undefined" ? require("./Bootstrap4Renderer") : null;
+            if (FallbackRenderer) {
+              console.warn("TouchSpin: Using Bootstrap 4 renderer as fallback");
+              return new FallbackRenderer($2, settings, originalinput);
+            }
+          } catch (fallbackError) {
+            console.error("TouchSpin: Fallback renderer creation failed:", fallbackError);
+          }
+          throw new Error("TouchSpin: Failed to create any renderer. Please check that Bootstrap and renderer files are properly loaded.");
         }
-        if (typeof bootstrapVersion === "string") {
-          bootstrapVersion = parseInt(bootstrapVersion, 10);
-        }
-        var RendererClass;
-        switch (bootstrapVersion) {
-          case 3:
-            RendererClass = typeof Bootstrap3Renderer !== "undefined" ? Bootstrap3Renderer : typeof require !== "undefined" ? require("./Bootstrap3Renderer") : null;
-            break;
-          case 5:
-            RendererClass = typeof Bootstrap5Renderer !== "undefined" ? Bootstrap5Renderer : typeof require !== "undefined" ? require("./Bootstrap5Renderer") : null;
-            break;
-          case 4:
-          default:
-            RendererClass = typeof Bootstrap4Renderer !== "undefined" ? Bootstrap4Renderer : typeof require !== "undefined" ? require("./Bootstrap4Renderer") : null;
-            break;
-        }
-        if (!RendererClass) {
-          throw new Error("Bootstrap ".concat(bootstrapVersion, " renderer not available. Make sure the renderer files are loaded."));
-        }
-        return new RendererClass($2, settings, originalinput);
       }
       /**
        * Get all available renderer versions
@@ -624,10 +683,16 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     }]);
   }();
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = RendererFactory;
+    module.exports = RendererFactory2;
   } else if (typeof window !== "undefined") {
-    window.RendererFactory = RendererFactory;
+    window.RendererFactory = RendererFactory2;
   }
+})();
+(function (factory) {
+  typeof define === "function" && define.amd ? define(factory) : factory();
+})(function () {
+  "use strict";
+
   (function (factory) {
     if (typeof define === "function" && define.amd) {
       define(["jquery"], factory);
@@ -811,6 +876,8 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
               renderer = settings.renderer;
             } else if (typeof RendererFactory !== "undefined" && RendererFactory.createRenderer) {
               renderer = RendererFactory.createRenderer($2, settings, originalinput, settings.bootstrap_version);
+            } else if (typeof window !== "undefined" && window.RendererFactory && window.RendererFactory.createRenderer) {
+              renderer = window.RendererFactory.createRenderer($2, settings, originalinput, settings.bootstrap_version);
             } else {
               renderer = null;
               console.warn("Bootstrap TouchSpin: No renderer system available, falling back to legacy rendering");
