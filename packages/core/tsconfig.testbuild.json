@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./devdist",
-    "rootDir": "./src",
+    "rootDir": "./",
     "sourceMap": true,
     "inlineSources": true,
     "module": "ESNext",
@@ -13,8 +13,8 @@
     "types": [],
     "incremental": true,
     "tsBuildInfoFile": "./devdist/.tsbuildinfo",
-    "baseUrl": "./src",
+    "baseUrl": "./",
     "paths": {}
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "tests/**/*"]
 }
